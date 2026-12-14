@@ -317,9 +317,9 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len)
         len = data_len;
 
     for (i = offset; i < len; i++) {
-        printf("%02X ", data[i]);
-        if (i && i % 16 == 0)
+        if (i > offset && (i - offset) % 16 == 0)
             printf("\n");
+        printf("%02X ", data[i]);
     }
     printf("\n");
 }
