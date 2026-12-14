@@ -158,14 +158,14 @@ static inline bool fd_is_nonblock(int fd)
     return (fcntl(fd, F_GETFL) & O_NONBLOCK) == O_NONBLOCK;
 }
 
-int buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
-                     int (*rd)(int fd, void *buf, size_t count, void *arg), void *arg)
+ssize_t buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
+                         ssize_t (*rd)(int fd, void *buf, size_t count, void *arg), void *arg)
 {
     bool nonblock = fd_is_nonblock(fd);
     ssize_t remain;
 
     if (len < 0)
-        len = INT_MAX;
+        len = SSIZE_MAX;
 
     remain = len;
 
@@ -259,19 +259,16 @@ size_t buffer_get(struct buffer *b, ssize_t offset, void *dest, size_t len)
     return len;
 }
 
-int buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
-                         int (*wr)(int fd, void *buf, size_t count, void *arg), void *arg)
+ssize_t buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
+                             ssize_t (*wr)(int fd, void *buf, size_t count, void *arg), void *arg)
 {
     bool nonblock = fd_is_nonblock(fd);
     ssize_t remain;
 
-    if (len < 0)
+    if (len < 0 || (size_t)len > buffer_length(b))
         len = buffer_length(b);
 
     remain = len;
-
-    if (remain > buffer_length(b))
-        remain = buffer_length(b);
 
     do {
         ssize_t ret;
@@ -306,7 +303,7 @@ int buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
 
 void buffer_hexdump(struct buffer *b, size_t offset, size_t len)
 {
-    int i;
+    size_t i;
     size_t data_len = buffer_length(b);
     uint8_t *data = buffer_data(b);
 
@@ -324,7 +321,7 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len)
     printf("\n");
 }
 
-int buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen)
+ssize_t buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen)
 {
     const uint8_t *begin = b->data;
     const uint8_t *end;
