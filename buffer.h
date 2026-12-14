@@ -216,7 +216,7 @@ static inline int buffer_put_u64le(struct buffer *b, uint64_t val)
     return buffer_put_u64(b, htole64(val));
 }
 
-static inline int buffer_put_string(struct buffer *b, const char *s)
+static inline ssize_t buffer_put_string(struct buffer *b, const char *s)
 {
     size_t len = strlen(s);
     char *p = (char *)buffer_put(b, len);
@@ -243,10 +243,10 @@ int buffer_put_printf(struct buffer *b, const char *fmt, ...) __attribute__((for
  *       P_FD_EOF/P_FD_ERR/P_FD_PENDING or number of bytes read.
  *  @return: Return the number of bytes append
  */
-int buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
-                     int (*rd)(int fd, void *buf, size_t count, void *arg), void *arg);
+ssize_t buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
+                         int (*rd)(int fd, void *buf, size_t count, void *arg), void *arg);
 
-static inline int buffer_put_fd(struct buffer *b, int fd, ssize_t len, bool *eof)
+static inline ssize_t buffer_put_fd(struct buffer *b, int fd, ssize_t len, bool *eof)
 {
     return buffer_put_fd_ex(b, fd, len, eof, NULL, NULL);
 }
@@ -423,10 +423,10 @@ static inline uint64_t buffer_get_u64le(struct buffer *b, ssize_t offset)
  *       P_FD_EOF/P_FD_ERR/P_FD_PENDING or number of bytes write.
  *  @return: the number of bytes removed
  */
-int buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
-                         int (*wr)(int fd, void *buf, size_t count, void *arg), void *arg);
+ssize_t buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
+                             int (*wr)(int fd, void *buf, size_t count, void *arg), void *arg);
 
-static inline int buffer_pull_to_fd(struct buffer *b, int fd, ssize_t len)
+static inline ssize_t buffer_pull_to_fd(struct buffer *b, int fd, ssize_t len)
 {
     return buffer_pull_to_fd_ex(b, fd, len, NULL, NULL);
 }
@@ -438,6 +438,6 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len);
  *  @limit: 0 indicates unlimited
  *	Return -1 if sep is not present in the buffer
  */
-int buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen);
+ssize_t buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen);
 
 #endif
