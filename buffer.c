@@ -310,16 +310,16 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len)
     size_t data_len = buffer_length(b);
     uint8_t *data = buffer_data(b);
 
-    if (offset > data_len - 1)
+    if (offset >= data_len)
         return;
 
-    if (len > data_len)
-        len = data_len;
+    if (len > data_len - offset)
+        len = data_len - offset;
 
-    for (i = offset; i < len; i++) {
-        printf("%02X ", data[i]);
-        if (i && i % 16 == 0)
+    for (i = offset; i < offset + len; i++) {
+        if (i > offset && (i - offset) % 16 == 0)
             printf("\n");
+        printf("%02X ", data[i]);
     }
     printf("\n");
 }
