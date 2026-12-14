@@ -326,7 +326,7 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len)
 
 int buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen)
 {
-    const uint8_t *begin = b->data;
+    const uint8_t *begin = b->data + offset;
     const uint8_t *end;
 
     if (offset >= buffer_length(b))
@@ -335,7 +335,10 @@ int buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t
     if (limit == 0 || limit > buffer_length(b))
         limit = buffer_length(b);
 
-    end = begin + limit - seplen;
+    if (limit < offset + seplen)
+        return -1;
+
+    end = b->data + limit - seplen;
 
     for (; begin <= end; ++begin) {
         if (begin[0] == ((uint8_t *)sep)[0] &&
