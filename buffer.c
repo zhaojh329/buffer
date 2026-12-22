@@ -159,7 +159,7 @@ static inline bool fd_is_nonblock(int fd)
 }
 
 ssize_t buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
-                         int (*rd)(int fd, void *buf, size_t count, void *arg), void *arg)
+                         ssize_t (*rd)(int fd, void *buf, size_t count, void *arg), void *arg)
 {
     bool nonblock = fd_is_nonblock(fd);
     ssize_t remain;
@@ -260,7 +260,7 @@ size_t buffer_get(struct buffer *b, ssize_t offset, void *dest, size_t len)
 }
 
 ssize_t buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
-                             int (*wr)(int fd, void *buf, size_t count, void *arg), void *arg)
+                             ssize_t (*wr)(int fd, void *buf, size_t count, void *arg), void *arg)
 {
     bool nonblock = fd_is_nonblock(fd);
     ssize_t remain;

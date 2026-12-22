@@ -244,7 +244,7 @@ int buffer_put_printf(struct buffer *b, const char *fmt, ...) __attribute__((for
  *  @return: Return the number of bytes append
  */
 ssize_t buffer_put_fd_ex(struct buffer *b, int fd, ssize_t len, bool *eof,
-                         int (*rd)(int fd, void *buf, size_t count, void *arg), void *arg);
+                         ssize_t (*rd)(int fd, void *buf, size_t count, void *arg), void *arg);
 
 static inline ssize_t buffer_put_fd(struct buffer *b, int fd, ssize_t len, bool *eof)
 {
@@ -424,7 +424,7 @@ static inline uint64_t buffer_get_u64le(struct buffer *b, ssize_t offset)
  *  @return: the number of bytes removed
  */
 ssize_t buffer_pull_to_fd_ex(struct buffer *b, int fd, ssize_t len,
-                             int (*wr)(int fd, void *buf, size_t count, void *arg), void *arg);
+                             ssize_t (*wr)(int fd, void *buf, size_t count, void *arg), void *arg);
 
 static inline ssize_t buffer_pull_to_fd(struct buffer *b, int fd, ssize_t len)
 {
