@@ -436,7 +436,7 @@ void buffer_hexdump(struct buffer *b, size_t offset, size_t len);
 /**
  *	buffer_find - finds the start of the first occurrence of the sep of length seplen in the buffer
  *  @limit: 0 indicates unlimited
- *	Return -1 if sep is not present in the buffer
+ *	Return -1 if sep is not present in the buffer or seplen is 0
  */
 ssize_t buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, size_t seplen);
 

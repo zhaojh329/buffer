@@ -326,7 +326,7 @@ ssize_t buffer_find(struct buffer *b, size_t offset, size_t limit, void *sep, si
     const uint8_t *begin = b->data + offset;
     const uint8_t *end;
 
-    if (offset >= buffer_length(b))
+    if (seplen == 0 || offset >= buffer_length(b))
         return -1;
 
     if (limit == 0 || limit > buffer_length(b))
