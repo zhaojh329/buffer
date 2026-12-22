@@ -431,6 +431,10 @@ static inline ssize_t buffer_pull_to_fd(struct buffer *b, int fd, ssize_t len)
     return buffer_pull_to_fd_ex(b, fd, len, NULL, NULL);
 }
 
+/**
+ *  buffer_hexdump - print len bytes of the buffer starting at offset in hex, 16 per line
+ *  If fewer than len bytes follow offset, print up to the end of the data.
+ */
 void buffer_hexdump(struct buffer *b, size_t offset, size_t len);
 
 /**
